@@ -79,7 +79,7 @@ function measure(){
     if(w.shape)w.el.style.width=`min(100%,${(w.w*Math.min(vh,1000)*(w.shape==='pick'?small?.0016:.0019:.0026)).toFixed(0)}px)`;
     if(w.shape==='pick'){const c=$('#biz input:checked')?.parentNode.getBoundingClientRect();w.hx=c?c.left+c.width/2:-1}
     const wide=(w.shape?w.el.getBoundingClientRect().width:w.el.parentElement.getBoundingClientRect().width-(parseFloat(getComputedStyle(w.el.parentElement).paddingLeft)||0)*2)||vw;w.k=w.w/wide;
-    const px=w.arch?(small?Math.min(vh*.42,360):Math.min(vh*.66,760)):w.shape==='foot'?(small?170:Math.min(vh*.52,460)):w.shape==='pick'?(small?150:Math.min(vh*.50,470)):w.shape?(small?Math.min(vh*.36,310):Math.min(vh*.74,800)):w.end?(small?190:Math.min(vh*.34,330)):small?170:clamp(vh*.27,170,270);
+    const px=w.arch?(small?Math.min(vh*.42,360):Math.min(vh*.66-44,725)):w.shape==='foot'?(small?170:Math.min(vh*.52,460)):w.shape==='pick'?(small?150:Math.min(vh*.50,470)):w.shape?(small?Math.min(vh*.36,310):Math.min(vh*.74-18,790)):w.end?(small?190:Math.min(vh*.34,330)):small?170:clamp(vh*.27,170,270);
     w.max=Math.max(MIN,px*w.k);
     w.box=w.arch&&small?w.max*.86:w.shape==='pick'?(small?w.max:MIN):w.shape?(small?mix(MIN,w.max,.62):MIN):(w.arch||w.end)&&!small?MIN:w.max;
     w.el.setAttribute('viewBox',`0 0 ${w.w} ${w.box}`);
@@ -338,7 +338,7 @@ function go(back){
   if(location.hash==='#demo')toForm=true;const h=toForm?'contact':here(),id=TM.PAGES.includes(h)?h:'home',was=view,my=++turn;
   spots[at]=lastY;at=history.state?.tm||Date.now()+Math.random();if(!history.state?.tm)try{history.replaceState({tm:at},'')}catch{}
   const y=!first&&spots[at]>=0?spots[at]:-1,el=id==='home'&&h&&h!=='top'?document.getElementById(h):null;
-  const land=()=>{if(toForm){toForm=false;jump($('#demo').getBoundingClientRect().top+scrollY-66)}else y>=0?jump(y):el?jump(el.getBoundingClientRect().top+scrollY-70):jump(0);drift=scrollY;lastY=scrollY;frame.fresh=2;kick()};
+  const land=()=>{if(toForm){toForm=false;jump($('#demo').getBoundingClientRect().top+scrollY-$('header').offsetHeight)}else y>=0?jump(y):el?jump(el.getBoundingClientRect().top+scrollY-70):jump(0);drift=scrollY;lastY=scrollY;frame.fresh=2;kick()};
   if(id===was){if(first){first=false;if(id==='home')return;}else{if(y>=0)jump(y);else if(!el)scrollTo({top:0,behavior:still?'instant':'smooth'});return}}
   const quick=first||still;first=false;
   if(quick){render(id);land();return}

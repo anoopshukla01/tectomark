@@ -21,7 +21,7 @@ const A = 'a/' + h0.digest('hex').slice(0, 8);
 fs.rmSync(at('public', 'a'), { recursive: true, force: true });
 fs.mkdirSync(at('public', A), { recursive: true });
 for (const d of ['art', 'fonts']) for (const f of list(d)) fs.copyFileSync(at('src', d, f), at('public', A, f));
-const move = s => s.replace(/(["'(`])\/?assets\/(?!apple|share)/g, `$1/${A}/`).replace(/url\(fonts\//g, `url(/${A}/`);
+const move = s => s.replace(/(["'(`])\/?assets\/(?!apple|share|icon-|logo\.)/g, `$1/${A}/`).replace(/url\(fonts\//g, `url(/${A}/`);
 
 const min = (code, loader) => esbuild.transformSync(code, { loader, minify: true, target: ['chrome107', 'safari16', 'firefox110'], charset: 'utf8' }).code;
 const js = min(['icons.js', 'pages.js', 'screens.js', 'app.js'].map(f => move(read(f))).join('\n;\n'), 'js'), css = min(move(read('style.css')), 'css');
