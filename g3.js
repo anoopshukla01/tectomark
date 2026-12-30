@@ -96,11 +96,11 @@ precision lowp float;void main(){}`;
 
 /* ---------- one clock for every canvas on the page ---------- */
 const live = new Set; let raf = 0, last = 0;
-const tick = now => { const dt = min(.05, (now - last) / 1000); last = now; raf = 0; for (const v of live) if (v.on) v.render(dt, now); run() };
+const tick = now => { const dt = min(.05, (now - last) / 1000); last = now; raf = 0; for (const v of live) if (v.on) { if (small && v.lazy && !v.skip) { v.skip = 1; v.late = dt; continue } v.render(dt + (v.skip ? v.late : 0), now, v.skip); v.skip = 0 } run() };
 const run = () => { if (raf || document.hidden) return; for (const v of live) if (v.on) { raf = requestAnimationFrame(tick); return } };
 document.addEventListener('visibilitychange', () => { last = performance.now(); run() });
 const quad = G3.mesh(b => b.quad(1, 1)), floor = G3.mesh(b => b.quad(80, 80, { r: [-PI / 2, 0, 0] }));
-const small = matchMedia('(max-width:700px)').matches;
+const small = matchMedia('(max-width:700px),(pointer:coarse)').matches;
 const pointer = G3.pointer = { x: 0, y: 0 }; addEventListener('pointermove', e => { pointer.x = e.clientX / innerWidth * 2 - 1; pointer.y = e.clientY / innerHeight * 2 - 1 }, { passive: true });
 
 G3.ok = (() => { try { const c = document.createElement('canvas').getContext('webgl2'); if (!c) return false; c.getExtension('WEBGL_lose_context')?.loseContext(); return true } catch { return false } })();
@@ -110,6 +110,7 @@ G3.view = (cv, o) => {
   const V = { o, on: false, w: 1, h: 1, t: 0, lights: [], sx: 0, sy: 0, eye: o.eye, at: o.at, env: 1 };
   const gl = G3.ok && cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   if (!gl) { cv.classList.add('no3d'); return Object.assign(V, { draw() { }, glow() { }, ray: () => ({ o: [0, 9, 9], d: [0, -1, -1] }), project: () => [0, 0, 1], destroy() { }, render() { }, plane: () => [0, 0, 0] }) }
+  cv.addEventListener('webglcontextlost', e => { if (V.dead) return; e.preventDefault(); V.on = false; V.dead = 1; live.delete(V); document.dispatchEvent(new CustomEvent('g3lost', { detail: cv })) });
   const prog = (a, b) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]]) { const q = gl.createShader(t); gl.shaderSource(q, s); gl.compileShader(q); gl.attachShader(p, q); p['s' + t] = q } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p), gl.getShaderInfoLog(p['s' + gl.FRAGMENT_SHADER]), gl.getShaderInfoLog(p['s' + gl.VERTEX_SHADER])); const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[n] = gl.getUniformLocation(p, n) } return { p, u } };
   const A = prog(VS, FS), S = prog(VS2, FS2), SZ = small ? 1024 : 2048;
   const sh = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, sh); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ);
@@ -128,8 +129,8 @@ G3.view = (cv, o) => {
   const size = () => { const d = min(devicePixelRatio || 1, small ? 1.75 : 2) * scale, w = max(1, Math.round(cv.clientWidth * d)), h = max(1, Math.round(cv.clientHeight * d)); V.w = cv.clientWidth || 1; V.h = cv.clientHeight || 1; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h } };
   const P = new Float32Array(16), VP = V.vp = new Float32Array(16), LP = new Float32Array(16);
   const camera = () => { const e = [...V.eye]; if (o.sway) { e[0] += V.sx * o.sway; e[1] -= V.sy * o.sway * .5 } V.e = e; V.cam = look(e, V.at); const f = 1 / tan((V.fov || o.fov || 30) * PI / 360), a = V.w / V.h, N = .5, F = 120; P.fill(0); P[0] = f / a; P[5] = f; P[10] = (F + N) / (N - F); P[11] = -1; P[14] = 2 * F * N / (N - F); V.f = f; V.a = a; mul(P, V.cam.m, VP) };
-  V.render = (dt, now) => {
-    if (dt > 0) { acc += dt; n++; if (n >= 45) { const avg = acc / n; best = min(best, avg); const slow = avg > 1 / 57, floorS = slow ? .55 : min(1, 1.25 / (devicePixelRatio || 1)); if (avg > best * 1.4 && scale > floorS || slow && scale > .55) { scale = max(floorS, scale * .84); size() } acc = n = 0 } }
+  V.render = (dt, now, half) => {
+    if (dt > 0 && !half) { acc += dt; n++; if (n >= 45) { const avg = acc / n; best = min(best, avg); const slow = avg > 1 / 57, floorS = slow ? .55 : min(1, 1.25 / (devicePixelRatio || 1)); if (avg > best * 1.4 && scale > floorS || slow && scale > .55) { scale = max(floorS, scale * .84); size() } acc = n = 0 } }
     const calm = window.TM?.calm(); if (!calm) V.t += dt; const k = 1 - Math.exp(-dt * 5); V.sx += ((calm ? 0 : pointer.x) - V.sx) * k; V.sy += ((calm ? 0 : pointer.y) - V.sy) * k;
     camera(); q = 0; o.frame(dt, V.t, V); camera();
     const sun = norm(V.sun || o.sun || [-.5, 1, .55]), c = V.centre || o.centre || [0, 0, 0], sp = V.span || o.span || 8, L = look([c[0] + sun[0] * 30, c[1] + sun[1] * 30, c[2] + sun[2] * 30], c), Z = new Float32Array(16); Z[0] = Z[5] = 1 / sp; Z[10] = -1 / 30; Z[14] = -1; Z[15] = 1; mul(Z, L.m, LP);
@@ -151,7 +152,7 @@ G3.view = (cv, o) => {
   V.size = size; size(); camera();
   o.resize?.(V); const ro = new ResizeObserver(() => { size(); o.resize?.(V) }); ro.observe(cv);
   const io = new IntersectionObserver(a => { const on = a[a.length - 1].isIntersecting; if (on && !V.on) last = performance.now(); V.on = on; run() }, { rootMargin: '80px' }); if (!o.manual) { io.observe(cv); live.add(V) }
-  V.destroy = () => { V.on = false; live.delete(V); ro.disconnect(); io.disconnect(); gl.getExtension('WEBGL_lose_context')?.loseContext() };
+  V.destroy = () => { V.dead = 1; V.on = false; live.delete(V); ro.disconnect(); io.disconnect(); gl.getExtension('WEBGL_lose_context')?.loseContext() };
   return V;
 };
 /* place the camera so that w by h units around `at` fit the canvas, whatever its shape */

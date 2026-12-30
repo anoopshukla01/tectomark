@@ -10,15 +10,15 @@ css: `
 .sw{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 20px}.sw button{width:54px;height:54px;border-radius:50%;border:5px solid #fff;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}.sw button[aria-pressed=true]{transform:scale(1.18);box-shadow:0 0 0 4px #2B0F5E}
 .ct{display:flex;gap:8px;flex-wrap:wrap}.ct button{border:0;border-radius:99px;min-height:46px;padding:0 21px;font:700 16px "Instrument Sans",sans-serif;background:#fff;color:#2B0F5E;cursor:pointer}.ct [aria-pressed=true]{background:#2B0F5E;color:#fff}
 .v-salon .lb2{font:400 21px/1 'Bagel Fat One',Gabarito,sans-serif;display:block;margin-top:26px}.ct{margin-top:12px}
-.cd{background:#fff;color:#2B0F5E;border-radius:26px;padding:20px 24px;margin-top:28px}.cd h3{font-size:24px;margin-bottom:8px}.cd dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px}.cd dd{margin:0;font-weight:700}
+.cd{background:#fff;color:#2B0F5E;border-radius:26px;padding:20px 24px;margin-top:28px}.cd h2{font-size:24px;margin-bottom:8px}.cd dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px}.cd dd{margin:0;font-weight:700}
 .v-salon .pf{background:#FF8DBB}.v-salon .pf h2{color:#2B0F5E}
 .bb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}.bb div{background:#fff;color:#2B0F5E;padding:34px 30px 36px;border-radius:44px 44px 44px 8px;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.bb div:nth-child(even){background:#5B2BBF;color:#fff;border-radius:44px 8px 44px 44px}.bb div:nth-child(3n){border-radius:44px 44px 8px 44px}.bb div:hover{transform:rotate(-1.500deg) scale(1.02)}.bb h3{font-size:26px;margin-bottom:9px}
 @media(max-width:860px){.sl{grid-template-columns:minmax(0,1fr)}.sl .l{padding-bottom:0}.bb{grid-template-columns:minmax(0,1fr);gap:14px}.bb div{padding:24px}}@media(min-width:861px) and (max-width:1050px){.bb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /*@@3d*/.v-salon .g3{height:clamp(400px,52vw,720px);margin-top:-30px}.sl{align-items:center}.sl .l{position:relative;z-index:1}
-@media(max-width:860px){.v-salon .g3{height:430px;margin-top:0;order:-1}.sl{display:flex;flex-direction:column}.sl .l{width:100%;padding-bottom:36px}.v-salon .ph{padding-top:76px}}`,
+@media(max-width:860px){.v-salon .g3{height:430px;margin-top:0;order:-1}.sl{display:flex;flex-direction:column}.sl .l{width:100%;padding-bottom:36px}.v-salon .ph{padding-top:76px}}@media(max-width:560px){.sw{gap:8px}.sw button{width:46px;height:46px;border-width:4px}}`,
 html: `<section class="ph"><div class="in sl"><div class="l"><h1>Remember every head of hair</h1>
  <span class="lb2">Pick a colour</span><div class="sw" id="sw"></div><span class="lb2">Pick a cut</span><div class="ct" id="cuts"></div>
- <div class="cd"><h3>Riya's client card</h3><dl aria-live="polite"><dt>Colour</dt><dd id="c1"></dd><dt>Cut</dt><dd id="c2"></dd><dt>Bill</dt><dd id="c3"></dd><dt>Reminder</dt><dd id="c4"></dd></dl></div></div>
+ <div class="cd"><h2>Riya's client card</h2><dl aria-live="polite"><dt>Colour</dt><dd id="c1"></dd><dt>Cut</dt><dd id="c2"></dd><dt>Bill</dt><dd id="c3"></dd><dt>Reminder</dt><dd id="c4"></dd></dl></div></div>
  <canvas class="g3" id="cv" role="img" aria-label="A 3D client whose hair changes with your choice"></canvas></div></section>
 <section class="pf"><div class="in"><h2>Glow-up for the whole salon</h2><div class="bb">${[
  ['Client history', 'Colour mix, preferences and products from every visit.'],

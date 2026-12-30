@@ -12,7 +12,7 @@ css: `
 .sn2 article{padding:24px 22px 28px;border:2px solid #07080A;background:#fff}.sn2 i{display:block;width:34px;height:34px;margin-bottom:16px;border-radius:50%;border:3px solid #07080A;background-image:radial-gradient(circle at 32% 32%,#fff 0 4px,transparent 5px)}
 .sn2 h3{font-size:25px;margin-bottom:8px}.v-snooker .pf{background:#FFD23F}.v-snooker .pf h2{margin-bottom:32px}
 @media(max-width:640px){.hud{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}.hud div:last-child{grid-column:1/-1}.hud .btn{width:100%}}@media(max-width:860px){.sn,.sn2{grid-template-columns:minmax(0,1fr)}}
-/*@@3d*/.v-snooker .g3{height:clamp(270px,43vw,560px);touch-action:none;cursor:crosshair;margin:0 auto}
+/*@@3d*/.v-snooker .g3{height:clamp(270px,43vw,560px);touch-action:pan-y;cursor:crosshair;margin:0 auto}
 .v-snooker .ph{padding-bottom:clamp(30px,4vw,56px)}.hud{border-radius:14px}`,
 html: `<section class="ph"><div class="in">
  <div class="sn" style="margin-bottom:0"><h1>Take a shot. The bill is already counting.</h1><p class="lead" style="max-width:32ch">Pull back from the white ball and let go.</p></div></div>
@@ -58,7 +58,11 @@ init(el) {
   const hit = (vx, vy) => { bs[0].vx = vx; bs[0].vy = vy; moving = 1; acc = 0; pull = 0 };
   const pos = e => { const p = V.plane(V.ray(e.clientX, e.clientY), 1, .15); return p && [p[0] * 100 + 470, p[2] * 100 + 190] };
   const point = e => { const p = pos(e); if (!p) return 0; const dx = bs[0].x - p[0], dy = bs[0].y - p[1], d = Math.hypot(dx, dy) || 1; dir = [dx / d, dy / d]; pull = Math.min(1.7, d * .0065); return d };
-  const cv = q('cv'); cv.addEventListener('pointerdown', e => { if (moving) return; aim = 1; try { cv.setPointerCapture(e.pointerId) } catch { } point(e) });
+  const cv = q('cv');
+  /* a finger on the white ball pulls the cue; anywhere else on the table it scrolls the page */
+  const onBall = e => { const p = V.project([X(bs[0].x), .15, Z(bs[0].y)]), r = cv.getBoundingClientRect(); return Math.hypot(e.clientX - r.left - p[0], e.clientY - r.top - p[1]) < 54 };
+  cv.addEventListener('touchstart', e => { if (!moving && onBall(e.touches[0])) e.preventDefault() }, { passive: false });
+  cv.addEventListener('pointerdown', e => { if (moving || e.pointerType === 'touch' && !onBall(e)) return; aim = 1; try { cv.setPointerCapture(e.pointerId) } catch { } point(e) });
   cv.addEventListener('pointermove', e => { if (aim) point(e) });
   cv.addEventListener('pointerup', e => { if (!aim) return; const d = point(e); aim = null; if (d > 14) { const k = Math.min(32, d * .13); hit(dir[0] * k, dir[1] * k) } else pull = 0 }); cv.addEventListener('pointercancel', () => { aim = null; pull = 0 });
   q('sh').addEventListener('click', () => { if (moving) return; const g = bs.slice(1).filter(b => !b.off), b = g[Math.random() * g.length | 0], dx = b.x - bs[0].x, dy = b.y - bs[0].y + (Math.random() * 16 - 8), d = Math.hypot(dx, dy); dir = [dx / d, dy / d]; hit(dx / d * 25, dy / d * 25) });
