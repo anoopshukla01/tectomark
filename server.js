@@ -760,35 +760,23 @@ app.get('/sitemap.xml', (req, res) => {
   res.type('application/xml').sendFile(path.join(__dirname, 'sitemap.xml'));
 });
 
-// ── Static Files & Fallback (No-cache headers for development) ─
-app.use((req, res, next) => {
-  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-  res.set('Pragma', 'no-cache');
-  res.set('Expires', '0');
-  next();
-});
-
-// Only the website's own files are public. Server code, config and the enquiry
-// database live in the same folder, so never serve the whole folder.
-const staticOptions = { etag: false, lastModified: false, maxAge: 0, index: false, dotfiles: 'ignore' };
-for (const dir of ['assets', 'fonts', 'pages']) {
-  app.use('/' + dir, express.static(path.join(__dirname, dir), staticOptions));
-}
-const PUBLIC_FILES = ['index.html', 'app.js', 'g3.js', 'objects.js', 'home3d.js', 'screens.js', 'favicon.ico', 'favicon.svg'];
-for (const file of PUBLIC_FILES) {
-  app.get('/' + file, (req, res) => res.sendFile(path.join(__dirname, file)));
-}
-
-app.get(['/start-project', '/contact'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
-app.get('*', (req, res) => {
-  // Page addresses open the site; anything that looks like a file and is not listed above does not exist.
-  if (path.extname(req.path) || req.path.includes('/.') || req.path.startsWith('/api/')) {
-    return res.status(404).type('text/plain').send('Not found');
+// ── Website ─────────────────────────────────────────────────────
+// Everything public is in /public. Server code, config and the enquiry database
+// stay outside it, so they are never served.
+const PUBLIC = path.join(__dirname, 'public');
+app.get(['/start-project', '/index.html'], (req, res) => res.redirect(301, req.path === '/index.html' ? '/' : '/contact'));
+app.use(express.static(PUBLIC, {
+  extensions: ['html'], // /cafe opens cafe.html
+  redirect: false,
+  dotfiles: 'ignore',
+  setHeaders(res, file) {
+    // pictures and fonts are kept for a day; pages, scripts and styles are always checked for a newer version
+    res.set('Cache-Control', /\.(webp|jpg|png|woff2|ico|svg)$/.test(file) ? 'public, max-age=86400' : 'no-cache');
   }
-  res.sendFile(path.join(__dirname, 'index.html'));
+}));
+app.use((req, res) => {
+  if (path.extname(req.path) || req.path.startsWith('/api/')) return res.status(404).type('text/plain').send('Not found');
+  res.status(404).set('Cache-Control', 'no-cache').sendFile(path.join(PUBLIC, 'index.html'));
 });
 
 // ── Start Server ────────────────────────────────────────────────

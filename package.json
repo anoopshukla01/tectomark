@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "build": "node build-pages.js",
     "dev": "node --watch --watch-path=server.js server.js"
   },
   "keywords": [

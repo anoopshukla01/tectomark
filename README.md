@@ -51,6 +51,13 @@ Once deployed on Render:
 
 ---
 
+## 🗂 Website files
+
+- `public/` is the whole website: pages, styles, scripts, fonts and artwork. Nothing outside it is served.
+- `site.html` is the shared page (header, homepage, enquiry form, footer).
+- `public/pages.js` holds the text, colours and demos of the other pages.
+- After changing either one, run `npm run build` to remake the page files and the sitemap.
+
 ## 💻 Local Development
 
 ```bash
