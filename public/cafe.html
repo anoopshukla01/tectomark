@@ -7,6 +7,15 @@
 <link rel="canonical" href="https://tectomark.online/cafe">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FFFDF1">
+<meta name="color-scheme" content="light dark">
+<script>/* dark mode: follows the device, and takes over from browsers or extensions that force dark colours */
+(function(){var r=document.documentElement,q=matchMedia("(prefers-color-scheme:dark)"),forced=false;
+function set(){var d=forced||(r.dataset.theme?r.dataset.theme==="dark":q.matches),m=document.querySelector("meta[name=theme-color]");if(d!==r.hasAttribute("data-dark"))r.toggleAttribute("data-dark",d);if(m)m.content=d?"#0E131A":"#FFFDF1"}
+function force(){if(forced)return;forced=true;set();var l=document.createElement("meta");l.name="darkreader-lock";document.head.appendChild(l)}
+function look(){if(forced)return;if(r.getAttribute("data-darkreader-scheme")==="dark")return force();
+if(!r.hasAttribute("data-dark")&&document.body){var c=getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g);if(c&&c.length===3&&/^rgb/.test(getComputedStyle(document.body).backgroundColor)&&+c[0]+ +c[1]+ +c[2]<300)force()}}
+set();look();q.addEventListener("change",set);new MutationObserver(function(){set();look()}).observe(r,{attributes:true,attributeFilter:["data-theme","data-darkreader-scheme"]});
+addEventListener("DOMContentLoaded",look);addEventListener("load",function(){look();setTimeout(look,600);setTimeout(look,2500)})})()</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tecto Mark">
 <meta property="og:url" content="https://tectomark.online/cafe">
@@ -22,19 +31,19 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/a/55ad3e78/fira-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/a/55ad3e78/fira-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/a/55ad3e78/cafe-base.webp" as="image" fetchpriority="high">
-<link rel="preload" href="/a/55ad3e78/cafe-obj.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="/a/site-b33bbcd1.css">
-<script src="/a/site-0154ac5e.js" defer></script>
+<link rel="preload" href="/a/ae11d02d/fira-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/a/ae11d02d/fira-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/a/ae11d02d/cafe-base.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/a/ae11d02d/cafe-obj.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/a/site-6d1e65f6.css">
+<script src="/a/site-f9515ea9.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Tecto Mark","url":"https://tectomark.online/","logo":"https://tectomark.online/assets/logo.png","email":"tectomarksupport@gmail.com","telephone":"+91 88400 46842","foundingDate":"2024","sameAs":["https://www.instagram.com/tectomark","https://www.facebook.com/share/17ofPfL7yH/","https://x.com/Tectomark"]}</script>
 <script>if(!location.hash&&location.pathname==="/"&&scrollY<60&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("intro");setTimeout(function(){document.documentElement.classList.remove("intro")},7000)}</script>
 </head>
 <body>
 <a class="skip" href="#social">Skip to what we do</a>
 <header>
-<a class="logo" href="/"><img src="/a/55ad3e78/brand.webp" width="441" height="270" alt="Tecto Mark"></a>
+<a class="logo" href="/" aria-label="Tecto Mark home"></a>
 <nav aria-label="Main"><button id="mb" type="button" aria-expanded="false" aria-controls="menu">Our services</button><a href="/about">About</a><a href="/work">How we work</a><a href="/contact">Contact</a></nav>
 <a class="btn" href="/contact#demo">Book a demo</a>
 <button id="mm" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -46,7 +55,7 @@
 <section class="hero" data-k="-1">
 <h1><span class="lead">We build your</span><span class="sr"> business</span><svg class="word" data-word="BUSINESS" data-arch="1" aria-hidden="true"></svg></h1>
 <div id="curtain"><b id="mark">TECTO MARK.</b></div>
-<div class="head" id="open"><div class="in"><img src="/a/55ad3e78/calm-base.webp" loading="lazy" width="1275" height="1275" alt="Grainy portrait of a calm face with closed eyes and the top of the head open"><img class="lid" src="/a/55ad3e78/calm-lid.webp" width="1275" height="1275" alt=""><svg viewBox="0 0 1000 1000" aria-hidden="true"><path id="cut" pathLength="1" d="M322 352Q500 374 678 352"/></svg></div></div>
+<div class="head" id="open"><div class="in"><img src="/a/ae11d02d/calm-base.webp" loading="lazy" width="1275" height="1275" alt="Grainy portrait of a calm face with closed eyes and the top of the head open"><img class="lid" src="/a/ae11d02d/calm-lid.webp" width="1275" height="1275" alt=""><svg viewBox="0 0 1000 1000" aria-hidden="true"><path id="cut" pathLength="1" d="M322 352Q500 374 678 352"/></svg></div></div>
 <p class="say">Tecto Mark is the team behind the software, websites and marketing local businesses run on.</p>
 <p class="do"><a class="btn" href="/contact#demo">Book a demo</a><a class="link" href="#social">See what comes out</a></p>
 </section>
@@ -54,40 +63,40 @@
 <div class="tx"><h2><span class="sr">Social media and ads</span><svg class="word" data-word="SOCIAL" aria-hidden="true"></svg></h2>
 <p>Your place is good. We make sure people nearby hear about it, with posts, reels and ads that sound like you.</p>
 <ul><li>Instagram and Facebook pages</li><li>Reels and daily posts</li><li>Paid ads on Meta and Google</li></ul></div>
-<div class="art w"><div class="lay"><img src="/a/55ad3e78/shout-base.webp" data-l="shout-base" loading="lazy" width="1530" height="1275" alt="Side view of an open head shouting into a megaphone"><img src="/a/55ad3e78/shout-mega.webp" data-l="shout-mega" loading="lazy" width="1530" height="1275" alt=""></div><i class="d" style="--x:52%;--y:70%"></i><i class="d" style="--x:78%;--y:62%"></i></div>
+<div class="art w"><div class="lay"><img src="/a/ae11d02d/shout-base.webp" data-l="shout-base" loading="lazy" width="1530" height="1275" alt="Side view of an open head shouting into a megaphone"><img src="/a/ae11d02d/shout-mega.webp" data-l="shout-mega" loading="lazy" width="1530" height="1275" alt=""></div><i class="d" style="--x:52%;--y:70%"></i><i class="d" style="--x:78%;--y:62%"></i></div>
 </section>
 <section id="shoots" class="s r" data-k="1">
 <div class="tx"><h2><span class="sr">Shoots</span><svg class="word" data-word="SHOOTS" aria-hidden="true"></svg></h2>
 <p>We come to you with a camera. One visit gives you the photos and clips your page, website and ads need.</p>
 <ul><li>Photo and video shoots at your place</li><li>Food, product and interior photos</li><li>Reel editing, cut and captioned</li></ul></div>
-<div class="art"><div class="lay"><img src="/a/55ad3e78/camera-base.webp" data-l="camera-base" loading="lazy" width="1275" height="1275" alt="A head with a film camera sitting where the eyes and forehead should be"><img src="/a/55ad3e78/camera-cam.webp" data-l="camera-cam" loading="lazy" width="1275" height="1275" alt=""></div><i class="d" style="--x:4%;--y:44%"></i><i class="d" style="--x:80%;--y:62%"></i></div>
+<div class="art"><div class="lay"><img src="/a/ae11d02d/camera-base.webp" data-l="camera-base" loading="lazy" width="1275" height="1275" alt="A head with a film camera sitting where the eyes and forehead should be"><img src="/a/ae11d02d/camera-cam.webp" data-l="camera-cam" loading="lazy" width="1275" height="1275" alt=""></div><i class="d" style="--x:4%;--y:44%"></i><i class="d" style="--x:80%;--y:62%"></i></div>
 </section>
 <section id="websites" class="s" data-k="2">
 <div class="tx"><h2><span class="sr">Websites</span><svg class="word" data-word="WEBSITE" aria-hidden="true"></svg></h2>
 <p>When someone looks you up, they should find you, trust you and book, all in under a minute on their phone.</p>
 <ul><li>Design, build and hosting</li><li>Online booking and enquiry forms</li><li>Set up to be found on Google</li></ul></div>
-<div class="art t"><div class="lay"><img src="/a/55ad3e78/lid-base.webp" data-l="lid-base" loading="lazy" width="1275" height="1530" alt="A head with its top lifted off and a website window standing in the gap"><img src="/a/55ad3e78/lid-win.webp" data-l="lid-win" loading="lazy" width="1275" height="1530" alt=""><img src="/a/55ad3e78/lid-lid.webp" data-l="lid-lid" loading="lazy" width="1275" height="1530" alt=""></div><i class="d" style="--x:4%;--y:58%"></i><i class="d" style="--x:80%;--y:56%"></i></div>
+<div class="art t"><div class="lay"><img src="/a/ae11d02d/lid-base.webp" data-l="lid-base" loading="lazy" width="1275" height="1530" alt="A head with its top lifted off and a website window standing in the gap"><img src="/a/ae11d02d/lid-win.webp" data-l="lid-win" loading="lazy" width="1275" height="1530" alt=""><img src="/a/ae11d02d/lid-lid.webp" data-l="lid-lid" loading="lazy" width="1275" height="1530" alt=""></div><i class="d" style="--x:4%;--y:58%"></i><i class="d" style="--x:80%;--y:56%"></i></div>
 </section>
 <section id="software" class="s r" data-k="3">
 <div class="tx"><h2><span class="sr">Software</span><svg class="word" data-word="SOFTWARE" aria-hidden="true"></svg></h2>
 <p>One screen at your counter for bookings, bills, members and stock. Every layer of the business, stacked in order.</p>
 <ul><li><a href="/snooker">Snooker and gaming cafes</a></li><li><a href="/cafe">Cafes and restaurants</a></li><li><a href="/turf">Sports clubs and turfs</a></li><li><a href="/hotel">Hotels</a></li><li><a href="/gym">Gyms</a></li><li><a href="/salon">Salons and spas</a></li><li><a href="/banquet">Banquet halls and lawns</a></li><li><a href="/library">Libraries</a></li></ul></div>
-<div class="art t"><div class="lay"><img src="/a/55ad3e78/slices-s4.webp" data-l="slices-s4" loading="lazy" width="1275" height="1530" alt="A head sliced into stacked layers with a long printed bill rising out of it"><img src="/a/55ad3e78/slices-s3.webp" data-l="slices-s3" loading="lazy" width="1275" height="1530" alt=""><img src="/a/55ad3e78/slices-s2.webp" data-l="slices-s2" loading="lazy" width="1275" height="1530" alt=""><img src="/a/55ad3e78/slices-s1.webp" data-l="slices-s1" loading="lazy" width="1275" height="1530" alt=""><img src="/a/55ad3e78/slices-bill.webp" data-l="slices-bill" loading="lazy" width="1275" height="1530" alt=""></div><i class="d" style="--x:2%;--y:70%"></i><i class="d" style="--x:80%;--y:64%"></i></div>
+<div class="art t"><div class="lay"><img src="/a/ae11d02d/slices-s4.webp" data-l="slices-s4" loading="lazy" width="1275" height="1530" alt="A head sliced into stacked layers with a long printed bill rising out of it"><img src="/a/ae11d02d/slices-s3.webp" data-l="slices-s3" loading="lazy" width="1275" height="1530" alt=""><img src="/a/ae11d02d/slices-s2.webp" data-l="slices-s2" loading="lazy" width="1275" height="1530" alt=""><img src="/a/ae11d02d/slices-s1.webp" data-l="slices-s1" loading="lazy" width="1275" height="1530" alt=""><img src="/a/ae11d02d/slices-bill.webp" data-l="slices-bill" loading="lazy" width="1275" height="1530" alt=""></div><i class="d" style="--x:2%;--y:70%"></i><i class="d" style="--x:80%;--y:64%"></i></div>
 </section>
 <section id="whatsapp" class="s" data-k="4">
 <div class="tx"><h2><span class="sr">WhatsApp automation</span><svg class="word" data-word="REPLIES" aria-hidden="true"></svg></h2>
 <p>WhatsApp messages that send themselves, so customers hear back even when you are busy at the counter.</p>
 <ul><li>Booking confirmations</li><li>Reminders before a slot or a due fee</li><li>Offers to people who have visited</li></ul></div>
-<div class="art w"><div class="lay"><img src="/a/55ad3e78/talk-a.webp" data-l="talk-a" loading="lazy" width="1700" height="1275" alt="Two open heads facing each other with message bubbles between them"><img src="/a/55ad3e78/talk-b.webp" data-l="talk-b" loading="lazy" width="1700" height="1275" alt=""><img src="/a/55ad3e78/talk-m1.webp" data-l="talk-m1" loading="lazy" width="1700" height="1275" alt=""><img src="/a/55ad3e78/talk-m2.webp" data-l="talk-m2" loading="lazy" width="1700" height="1275" alt=""></div><i class="d" style="--x:8%;--y:4%"></i><i class="d" style="--x:46%;--y:84%"></i></div>
+<div class="art w"><div class="lay"><img src="/a/ae11d02d/talk-a.webp" data-l="talk-a" loading="lazy" width="1700" height="1275" alt="Two open heads facing each other with message bubbles between them"><img src="/a/ae11d02d/talk-b.webp" data-l="talk-b" loading="lazy" width="1700" height="1275" alt=""><img src="/a/ae11d02d/talk-m1.webp" data-l="talk-m1" loading="lazy" width="1700" height="1275" alt=""><img src="/a/ae11d02d/talk-m2.webp" data-l="talk-m2" loading="lazy" width="1700" height="1275" alt=""></div><i class="d" style="--x:8%;--y:4%"></i><i class="d" style="--x:46%;--y:84%"></i></div>
 </section>
 <section id="end" class="end" data-k="5">
 <h2><span class="sr">One team</span><svg class="word" data-word="ONE TEAM" aria-hidden="true"></svg></h2>
-<div class="head" id="close"><img src="/a/55ad3e78/calm-base.webp" loading="lazy" loading="lazy" width="1275" height="1275" alt=""></div>
+<div class="head" id="close"><img src="/a/ae11d02d/calm-base.webp" loading="lazy" loading="lazy" width="1275" height="1275" alt=""></div>
 <p class="say">You don't need five different people for all this. One team makes it and keeps it working together.</p>
 <p class="do"><a class="btn" href="/contact#demo">Book a demo</a><a class="link" href="mailto:tectomarksupport@gmail.com">tectomarksupport@gmail.com</a></p>
 </section>
 </main>
-<main id="page" tabindex="-1" class="v-cafe"><section class="ph l"><svg class="word" data-word="CAFES" data-shape="l" aria-hidden="true"></svg><div class="pt"><h1><span class="sr">Cafe and restaurant software. </span>Everyone's hungry. Nobody's shouting.</h1><p>Orders go from the table to the kitchen to the bill without anyone running across the floor.</p><p class="acts"><a class="btn" href="/contact#demo">Book a demo</a><a class="link" href="#try">Try it now</a></p></div><div class="pa art"><div class="lay"><img src="/a/55ad3e78/cafe-base.webp" data-l="cafe-base" decoding="async" width="1147" height="1275" alt="Head shaped like a coffee cup, with a handle, a spoon and steam"><img src="/a/55ad3e78/cafe-obj.webp" data-l="cafe-obj" decoding="async" width="1147" height="1275" alt=""></div></div></section><section class="try" id="trybox"><div class="in"><div class="hd"><h2>Today's menu</h2><p>Tap a few dishes and watch them land on the bill for table 4.</p></div><div class="dm dm-cafe"><div class="two"><div class="dishes" id="mi"></div><div class="slip" id="sl"><h3>Table 4</h3><ul id="ol"></ul><p class="tot"><span>Total</span><b id="ot"></b></p><button class="btn" type="button" id="py">Pay by UPI</button><span class="stamp" id="stp" hidden>Paid</span></div></div></div></div></section>
+<main id="page" tabindex="-1" class="v-cafe"><section class="ph l"><svg class="word" data-word="CAFES" data-shape="l" aria-hidden="true"></svg><div class="pt"><h1><span class="sr">Cafe and restaurant software. </span>Everyone's hungry. Nobody's shouting.</h1><p>Orders go from the table to the kitchen to the bill without anyone running across the floor.</p><p class="acts"><a class="btn" href="/contact#demo">Book a demo</a><a class="link" href="#try">Try it now</a></p></div><div class="pa art"><div class="lay"><img src="/a/ae11d02d/cafe-base.webp" data-l="cafe-base" decoding="async" width="1147" height="1275" alt="Head shaped like a coffee cup, with a handle, a spoon and steam"><img src="/a/ae11d02d/cafe-obj.webp" data-l="cafe-obj" decoding="async" width="1147" height="1275" alt=""></div></div></section><section class="try" id="trybox"><div class="in"><div class="hd"><h2>Today's menu</h2><p>Tap a few dishes and watch them land on the bill for table 4.</p></div><div class="dm dm-cafe"><div class="two"><div class="dishes" id="mi"></div><div class="slip" id="sl"><h3>Table 4</h3><ul id="ol"></ul><p class="tot"><span>Total</span><b id="ot"></b></p><button class="btn" type="button" id="py">Pay by UPI</button><span class="stamp" id="stp" hidden>Paid</span></div></div></div></div></section>
   <section class="get"><div class="in"><h2>What's on the menu for you</h2><div class="six"><article><h3>QR ordering</h3><p>Guests scan, order and pay from the table. The same menu works for takeaway.</p></article><article><h3>Kitchen queue</h3><p>Orders arrive in sequence with notes such as less spicy or no onion.</p></article><article><h3>Split and merge bills</h3><p>Six friends, six payments. Or two tables on one bill.</p></article><article><h3>Stock by recipe</h3><p>Each dosa sold takes its batter out of stock, so you know when to reorder.</p></article><article><h3>Regulars and points</h3><p>Know who comes every Sunday and give them a reason to keep coming.</p></article><article><h3>Zero-chaos closing</h3><p>Cash, UPI and card totals are ready when the shutter comes down.</p></article></div></div></section>
   <section class="ps"><div class="in"><div><h2>Front of house, back of house</h2><p>Waiters, QR orders and the kitchen share one queue. A dish moves from new to cooking to ready, and the floor sees it straight away.</p></div><div><div class="frame"><div class="fh"><span>Blue Kettle</span><span>1:20 pm</span></div><div class="fb"><div class="fig"><div><b>4 of 6</b>tables seated</div><div><b>3</b>orders in the kitchen</div><div><b>₹14,260</b>sales so far</div></div><svg viewBox="0 0 480 304" role="img" aria-label="Sample counter screen"><rect x="306" width="174" height="310" fill="#222B38"/><text x="324" y="34" class="" style="fill:#fff;font-size:20px">Kitchen</text><path d="M306 48h174" stroke="#4a5168" stroke-width="5"/>
  <g class="pop" style="--d:0.4s"><rect x="320" y="58" width="146" height="70" rx="4" fill="var(--sun)"/><text x="330" y="82" class="" style="font-size:19px;font-weight:500">T1</text><text x="456" y="82" class="" text-anchor="end" style="font-size:15px">Ready</text><text x="330" y="110" class="" style="font-size:17px">2 masala dosa</text></g><g class="pop" style="--d:0.9s"><rect x="320" y="138" width="146" height="70" rx="4" fill="#fff"/><text x="330" y="162" class="" style="font-size:19px;font-weight:500">T4</text><text x="456" y="162" class="" text-anchor="end" style="font-size:15px">Cooking</text><text x="330" y="190" class="" style="font-size:17px">1 thali, 1 lassi</text></g><g class="pop" style="--d:1.4s"><rect x="320" y="218" width="146" height="70" rx="4" fill="color-mix(in srgb,var(--sun) 45%,#fff)"/><text x="330" y="242" class="" style="font-size:19px;font-weight:500">T5</text><text x="456" y="242" class="" text-anchor="end" style="font-size:15px">New</text><text x="330" y="270" class="" style="font-size:17px">3 cold coffee</text></g>

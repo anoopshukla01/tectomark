@@ -7,6 +7,15 @@
 <link rel="canonical" href="https://tectomark.online/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FFFDF1">
+<meta name="color-scheme" content="light dark">
+<script>/* dark mode: follows the device, and takes over from browsers or extensions that force dark colours */
+(function(){var r=document.documentElement,q=matchMedia("(prefers-color-scheme:dark)"),forced=false;
+function set(){var d=forced||(r.dataset.theme?r.dataset.theme==="dark":q.matches),m=document.querySelector("meta[name=theme-color]");if(d!==r.hasAttribute("data-dark"))r.toggleAttribute("data-dark",d);if(m)m.content=d?"#0E131A":"#FFFDF1"}
+function force(){if(forced)return;forced=true;set();var l=document.createElement("meta");l.name="darkreader-lock";document.head.appendChild(l)}
+function look(){if(forced)return;if(r.getAttribute("data-darkreader-scheme")==="dark")return force();
+if(!r.hasAttribute("data-dark")&&document.body){var c=getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g);if(c&&c.length===3&&/^rgb/.test(getComputedStyle(document.body).backgroundColor)&&+c[0]+ +c[1]+ +c[2]<300)force()}}
+set();look();q.addEventListener("change",set);new MutationObserver(function(){set();look()}).observe(r,{attributes:true,attributeFilter:["data-theme","data-darkreader-scheme"]});
+addEventListener("DOMContentLoaded",look);addEventListener("load",function(){look();setTimeout(look,600);setTimeout(look,2500)})})()</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tecto Mark">
 <meta property="og:url" content="https://tectomark.online/">
@@ -30,7 +39,7 @@
 <body>
 <a class="skip" href="#social">Skip to what we do</a>
 <header>
-  <a class="logo" href="#top"><img src="/assets/brand.webp" width="441" height="270" alt="Tecto Mark"></a>
+  <a class="logo" href="#top" aria-label="Tecto Mark home"></a>
   <nav aria-label="Main"><button id="mb" type="button" aria-expanded="false" aria-controls="menu">Our services</button><a href="#about">About</a><a href="#work">How we work</a><a href="#contact">Contact</a></nav>
   <a class="btn" href="#demo">Book a demo</a>
   <button id="mm" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
