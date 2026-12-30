@@ -302,6 +302,17 @@ function drawCol(dt){const c=openCol;if(!c||menu.className)return;if(colT>0||!co
   c.L.forEach((l,i)=>{const u=Math.abs(i-(n-1)/2)/((n-1)/2),to=MIN+(max-MIN)*Math.pow(u,1.7);if(still)l.h=to;else{l.v+=((to-l.h)*130-l.v*15)*dt;l.h=Math.max(MIN*.98,l.h+l.v*dt)}if(l.d===undefined||Math.abs(l.d-l.h)>.3){l.d=l.h;l.p.setAttribute('d',G[l.c](l.h)[1])}})}
 const toggle=o=>{if(o&&!cols.length)buildMenu();menu.hidden=!o;menu.className='';root.classList.toggle('lock',o);for(const x of[mb,mm])x.setAttribute('aria-expanded',o);mm.textContent=o?'Close':'Menu';mb.textContent=o?'Close menu':'Our services';if(o){openCol?.el.classList.remove('on');openCol=null;show(TM.S.some(s=>s.id===view)?view:'snooker')}};
 mb.onclick=mm.onclick=()=>toggle(menu.hidden);
+/* sun and moon switch: the page's bars close, the colours change behind them, and they open again */
+const th=$('#th'),dress=d=>{root.toggleAttribute('data-dark',d);th.setAttribute('aria-checked',d);$('meta[name=color-scheme]').content=d?'dark':'only light';$('meta[name=theme-color]').content=d?'#0E131A':'#FFFDF1'};
+let want=root.hasAttribute('data-dark'),shut=0;th.setAttribute('aria-checked',want);
+th.onclick=()=>{
+  want=!want;try{localStorage.setItem('tm-theme',want?'dark':'light')}catch{}
+  if(shut)return;
+  if(still||wipe.className||!menu.hidden){dress(want);return}
+  const my=turn;wipe.style.background='';wipe.style.setProperty('--w',want?'#222B38':'#FFCF5C');wipe.className='in';
+  shut=setTimeout(()=>{shut=0;dress(want);if(my!==turn)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(my!==turn)return;wipe.className='out';setTimeout(()=>{if(my===turn&&wipe.className==='out')wipe.className=''},560)}))},420);
+};
+addEventListener('storage',e=>{if(e.key==='tm-theme'&&e.newValue){want=e.newValue==='dark';dress(want)}});
 for(const t of['pointerover','focusin'])menu.addEventListener(t,e=>{if(menu.className)return;const a=e.target.closest('[data-id]');if(a)show(a.dataset.id)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){toggle(false);mb.focus()}});
 
