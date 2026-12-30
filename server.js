@@ -6,6 +6,8 @@
 
 require('dotenv').config();
 const path = require('path');
+const fs = require('fs');
+const zlib = require('zlib');
 const crypto = require('crypto');
 const express = require('express');
 const cors = require('cors');
@@ -765,13 +767,42 @@ app.get('/sitemap.xml', (req, res) => {
 // stay outside it, so they are never served.
 const PUBLIC = path.join(__dirname, 'public');
 app.get(['/start-project', '/index.html'], (req, res) => res.redirect(301, req.path === '/index.html' ? '/' : '/contact'));
+// Pages, script and styles are compressed once at start, then sent from memory.
+const packed = new Map();
+(function pack(dir) {
+  for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, f.name);
+    if (f.isDirectory()) { pack(full); continue; }
+    if (!/\.(html|js|css|svg)$/.test(f.name)) continue;
+    const raw = fs.readFileSync(full), url = '/' + path.relative(PUBLIC, full).split(path.sep).join('/');
+    const item = {
+      type: path.extname(f.name),
+      cache: url.startsWith('/a/') ? 'public, max-age=31536000, immutable' : 'no-cache',
+      tag: '"' + crypto.createHash('sha1').update(raw).digest('base64url').slice(0, 16) + '"',
+      br: zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }),
+      gzip: zlib.gzipSync(raw, { level: 9 })
+    };
+    packed.set(url, item);
+    if (url === '/index.html') packed.set('/', item);
+    else if (url.endsWith('.html')) packed.set(url.slice(0, -5), item);
+  }
+})(PUBLIC);
+app.use((req, res, next) => {
+  const item = (req.method === 'GET' || req.method === 'HEAD') && packed.get(req.path);
+  const how = item && req.acceptsEncodings(['br', 'gzip']);
+  if (!how) return next();
+  res.set({ 'Cache-Control': item.cache, 'Content-Encoding': how, Vary: 'Accept-Encoding', ETag: item.tag.slice(0, -1) + '-' + how + '"' });
+  res.type(item.type).send(item[how]);
+});
 app.use(express.static(PUBLIC, {
   extensions: ['html'], // /cafe opens cafe.html
   redirect: false,
   dotfiles: 'ignore',
   setHeaders(res, file) {
-    // pictures and fonts are kept for a day; pages, scripts and styles are always checked for a newer version
-    res.set('Cache-Control', /\.(webp|jpg|png|woff2|ico|svg)$/.test(file) ? 'public, max-age=86400' : 'no-cache');
+    // files in /a have a new name whenever they change, so browsers can keep them for good;
+    // page files are always checked for a newer version
+    res.set('Cache-Control', file.includes(path.sep + 'a' + path.sep) ? 'public, max-age=31536000, immutable'
+      : /\.(jpg|png|ico|svg)$/.test(file) ? 'public, max-age=86400' : 'no-cache');
   }
 }));
 app.use((req, res) => {

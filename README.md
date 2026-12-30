@@ -53,10 +53,9 @@ Once deployed on Render:
 
 ## 🗂 Website files
 
-- `public/` is the whole website: pages, styles, scripts, fonts and artwork. Nothing outside it is served.
-- `site.html` is the shared page (header, homepage, enquiry form, footer).
-- `public/pages.js` holds the text, colours and demos of the other pages.
-- After changing either one, run `npm run build` to remake the page files and the sitemap.
+- `src/` is what you edit: `site.html` (header, homepage, enquiry form, footer), `pages.js` (text, colours and demos of the other pages), `app.js` (animation), `style.css`, artwork and fonts.
+- `public/` is the finished website, made from `src/`. Nothing outside it is served.
+- After changing anything in `src/`, run `npm run build` and commit both folders.
 
 ## 💻 Local Development
 
