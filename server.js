@@ -6,34 +6,17 @@
 
 require('dotenv').config();
 const path = require('path');
+const crypto = require('crypto');
 const express = require('express');
 const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const nodemailer = require('nodemailer');
 const Database = require('better-sqlite3');
-const multer = require('multer');
-
-// ── Multer config: save directly to assets/team/ with original name ──
-const teamUpload = multer({
-  storage: multer.diskStorage({
-    destination: path.join(__dirname, 'assets', 'team'),
-    filename: (req, file, cb) => {
-      // Use the fieldname (e.g. "anoop-shukla") + detected extension
-      const ext = path.extname(file.originalname) || '.jpg';
-      cb(null, req.body.slug ? req.body.slug + ext : file.originalname);
-    }
-  }),
-  fileFilter: (req, file, cb) => {
-    if (file.mimetype.startsWith('image/')) cb(null, true);
-    else cb(new Error('Only images allowed'));
-  },
-  limits: { fileSize: 10 * 1024 * 1024 } // 10 MB
-});
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'tectomarksupport@gmail.com';
-const ADMIN_KEY = process.env.ADMIN_KEY || 'tectomark-secret-key';
+const ADMIN_KEY = process.env.ADMIN_KEY || ''; // no default: without it, the enquiry list stays closed
 
 // ── Middleware ──────────────────────────────────────────────────
 app.use(cors());
@@ -106,7 +89,7 @@ const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
 const smtpPort = parseInt(process.env.SMTP_PORT || '465', 10);
 const smtpSecure = process.env.SMTP_SECURE === 'true' || smtpPort === 465;
 const smtpUser = process.env.SMTP_USER || 'tectomarksupport@gmail.com';
-const smtpPass = process.env.SMTP_PASS || 'pzzcylzqlwtzxtnl';
+const smtpPass = process.env.SMTP_PASS || ''; // set this in Render, never in the code
 
 let transporter = null;
 if (smtpHost && smtpUser && smtpPass) {
@@ -734,10 +717,13 @@ app.post('/api/inquiries', inquiryLimiter, async (req, res) => {
  * GET /api/inquiries
  * List inquiries (secured by ADMIN_KEY header or query param)
  */
-app.get('/api/inquiries', (req, res) => {
-  const providedKey = req.query.key || req.headers['x-admin-key'];
-  if (providedKey !== ADMIN_KEY) {
-    return res.status(401).json({ error: 'Unauthorized. Provide valid ?key= parameter.' });
+const adminLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: 20, standardHeaders: true, legacyHeaders: false });
+const keyHash = value => crypto.createHash('sha256').update(String(value)).digest();
+
+app.get('/api/inquiries', adminLimiter, (req, res) => {
+  const providedKey = req.query.key || req.headers['x-admin-key'] || '';
+  if (ADMIN_KEY.length < 16 || !crypto.timingSafeEqual(keyHash(providedKey), keyHash(ADMIN_KEY))) {
+    return res.status(401).json({ error: 'Unauthorized.' });
   }
 
   try {
@@ -750,12 +736,6 @@ app.get('/api/inquiries', (req, res) => {
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
-});
-
-// ── Team Photo Upload (TEMP — remove after uploading photos) ────
-app.post('/api/upload-team-photo', teamUpload.single('photo'), (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'No file received' });
-  res.json({ success: true, saved: req.file.filename, path: `assets/team/${req.file.filename}` });
 });
 
 // ── Site Verification Endpoints ─────────────────────────
@@ -788,17 +768,26 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.static(__dirname, {
-  etag: false,
-  lastModified: false,
-  maxAge: 0
-}));
+// Only the website's own files are public. Server code, config and the enquiry
+// database live in the same folder, so never serve the whole folder.
+const staticOptions = { etag: false, lastModified: false, maxAge: 0, index: false, dotfiles: 'ignore' };
+for (const dir of ['assets', 'fonts', 'pages']) {
+  app.use('/' + dir, express.static(path.join(__dirname, dir), staticOptions));
+}
+const PUBLIC_FILES = ['index.html', 'app.js', 'g3.js', 'objects.js', 'home3d.js', 'screens.js', 'favicon.ico', 'favicon.svg'];
+for (const file of PUBLIC_FILES) {
+  app.get('/' + file, (req, res) => res.sendFile(path.join(__dirname, file)));
+}
 
 app.get(['/start-project', '/contact'], (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.get('*', (req, res) => {
+  // Page addresses open the site; anything that looks like a file and is not listed above does not exist.
+  if (path.extname(req.path) || req.path.includes('/.') || req.path.startsWith('/api/')) {
+    return res.status(404).type('text/plain').send('Not found');
+  }
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 

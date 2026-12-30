@@ -19,6 +19,8 @@ services:
       - key: SMTP_USER
         value: tectomarksupport@gmail.com
       - key: SMTP_PASS
-        value: pzzcylzqlwtzxtnl
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
       - key: EMAIL_FROM
         value: "Tecto Mark <tectomarksupport@gmail.com>"
