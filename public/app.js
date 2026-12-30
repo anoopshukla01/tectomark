@@ -369,7 +369,7 @@ function pick(now){const c=$('#biz input:checked'),i=c?+c.id.slice(1):-1,d=$('#d
 $('#dms').innerHTML=TM.phones();
 /* ---- Footer: the icons jump out of the head when you get there ---- */
 $('#soc').innerHTML=[['wa','WhatsApp','https://wa.me/918840046842'],['ig','Instagram','https://www.instagram.com/tectomark'],['fb','Facebook','https://www.facebook.com/share/17ofPfL7yH/'],['li','LinkedIn','https://www.linkedin.com/in/tectomark-undefined-966a24436'],['x','X','https://x.com/Tectomark'],['mail','Email','mailto:tectomarksupport@gmail.com']].map((x,i)=>`<li style="--i:${i}"><a href="${x[2]}" aria-label="${x[1]}">${TM.ic[x[0]]}<span aria-hidden="true">${x[0]==='mail'?'tectomarksupport@gmail.com':x[1]}</span></a></li>`).join('');
-$('#up').innerHTML=TM.ic.up;
+$('#up').innerHTML=TM.ic.up;$('#up').onclick=()=>scrollTo({top:0,behavior:still?'instant':'smooth'});
 const footHead=()=>{const L=view==='contact'?['calm-base','calm-lid']:['phone-base','phone-obj'],e=$('#fhead');if(e.dataset.k===L[0])return;e.dataset.k=L[0];e.innerHTML=L.map(l=>`<img src="assets/${l}.webp" alt="" loading="lazy" width="1275" height="1275">`).join('')};
 footHead();const footIO=new IntersectionObserver(a=>{for(const x of a){if(x.intersectionRatio>.35)$('#ft').classList.add('live');else if(!x.isIntersecting)$('#ft').classList.remove('live')}},{threshold:[0,.36]});footIO.observe($('#ft .stage'));
 function write(){const c=$('#biz input:checked'),n=$$('#need input:checked').map(e=>e.value),a=$('#nm').value.trim(),t=$('#ct').value.trim(),m=$('#msg');m.textContent='';

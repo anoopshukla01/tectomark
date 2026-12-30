@@ -228,3 +228,4 @@ footer{position:relative;z-index:9;background:var(--pc);color:var(--pt);padding:
 #soc svg{width:58%;height:58%}#soc li:nth-child(3) svg,#soc li:nth-child(6) svg{width:46%;height:46%}.phones a+a svg{width:25px;height:25px}
 .bot span,.bot button{white-space:nowrap}
 @media(max-width:760px){.bot{gap:10px;font-size:15px}.bot button{font-size:15px;padding:0 12px}}
+#up{padding:0 15px}#up:hover{transform:translateY(-4px)}
