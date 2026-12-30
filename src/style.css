@@ -246,19 +246,13 @@ footer{position:relative;z-index:9;background:var(--pc);color:var(--pt);padding:
 [data-dark] #menu .mo,[data-dark] .bot{background:#070A0E}
 @media(forced-colors:active){.word{fill:CanvasText}.btn{border:2px solid ButtonBorder}}
 [data-dark] .fb{color:var(--ink)}[data-dark] #need label:not(:has(:checked)) i{opacity:.6}
-/* sun and moon switch: an ink tile, like the icon tiles, slides under the one in use */
-#th{position:relative;flex:none;display:none;grid-template-columns:44px 44px;align-items:center;width:92px;height:48px;padding:0;color:var(--fg);background:none;border:2px solid currentColor;border-radius:14px;cursor:pointer}.js #th{display:grid}
-#th i{position:absolute;left:3px;top:3px;width:38px;height:38px;border-radius:10px;background:#222B38;transition:transform .5s cubic-bezier(.3,1.6,.45,1),background .3s}
-#th svg{position:relative;width:26px;height:26px;margin:auto;transition:transform .5s cubic-bezier(.3,1.7,.5,1),color .25s}
-#th .sun{color:#FFCF5C}#th:hover .sun{transform:rotate(45deg) scale(1.08)}#th:hover .moon{transform:rotate(-14deg) scale(1.08)}
-[data-dark] #th i{transform:translateX(44px);background:#9EC2EA}[data-dark] #th .sun{color:inherit}[data-dark] #th .moon{color:#0E131A}
-header{gap:22px}
-@media(max-width:900px){
- #th{grid-template-columns:44px;width:46px;height:46px;overflow:clip;margin-left:auto}.js header .btn{margin-left:0}
- #th i{display:none}#th{background:#222B38;border-color:#222B38;border-radius:12px;transition:background .3s,border-color .3s}[data-dark] #th{background:#9EC2EA;border-color:#9EC2EA}
- #th svg{grid-area:1/1}#th .moon,[data-dark] #th .sun{transform:translateY(46px) rotate(90deg)}[data-dark] #th .moon{transform:none}
- header{gap:14px}
-}
-@media(max-width:420px){header{gap:11px}header .btn{padding:0 13px;font-size:16px}#mb,#mm{font-size:16px}}
-@media(max-width:374px){header{gap:9px}.logo{height:50px}header .btn{padding:0 10px;font-size:15px}}
+/* light and dark switch: a plain icon, moon while the page is light, sun while it is dark */
+#th{flex:none;display:none;place-items:center;width:44px;height:44px;padding:0;color:inherit;background:none;border:0;border-radius:50%;cursor:pointer;transition:background .15s}.js #th{display:grid}
+@media(hover:hover){#th:hover{background:color-mix(in srgb,currentColor 10%,transparent)}}
+#th svg{grid-area:1/1;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+#th .sun,[data-dark] #th .moon{display:none}[data-dark] #th .sun{display:block}
+header{gap:20px}
+@media(max-width:900px){#th{margin-left:auto}.js header .btn{margin-left:0}header{gap:12px}}
+@media(max-width:420px){header{gap:9px}header .btn{padding:0 14px;font-size:16px}}
+@media(max-width:374px){.logo{height:50px}header .btn{padding:0 10px;font-size:15px}}
 @media(max-width:335px){header .btn{display:none}}
