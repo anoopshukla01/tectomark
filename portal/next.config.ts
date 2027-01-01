@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const config: NextConfig = {
   poweredByHeader: false,
+  agentRules: false,
   turbopack: { root: path.resolve(import.meta.dirname) },
   async headers() {
     return [{

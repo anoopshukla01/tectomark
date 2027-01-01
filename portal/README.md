@@ -4,18 +4,17 @@ Clients see how far their project is, what comes next and when they will hear fr
 
 ## Run it on your computer
 
-You need Node 22 and Docker.
+You need Node 22 and Docker Desktop, with Docker open.
 
 ```bash
 npm install
-npx supabase start          # prints the local URL and keys
-cp .env.example .env.local  # paste them in, and set SITE_URL=http://localhost:3000
-npm run seed                # sample clients and projects (made-up data)
-npm run dev
+npm run local
 ```
 
+This starts a database on your computer, writes `.env.local`, loads made-up sample data and opens the portal at http://localhost:3000. Run it again any time; your data stays. `npx supabase stop` stops the database.
+
 Sample logins, all with password `tectomark-demo`: `admin@demo.test` (team), `mariner@demo.test`, `kafe@demo.test`, `gym@demo.test` (clients).
-Local emails land at http://127.0.0.1:54324. To send there, uncomment `smtp_port` for the mail server in `supabase/config.jsonc` and point `SMTP_HOST`/`SMTP_PORT` at it, with `SMTP_PASS` empty.
+Emails are caught at http://127.0.0.1:54324 and never reach real inboxes.
 
 `npm run test:db` signs in as real users and tries to break the access rules.
 
