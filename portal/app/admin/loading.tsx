@@ -1,0 +1,1 @@
+export default function Loading() { return <div role="status" aria-label="Loading" className="grid gap-5 pt-6"><div className="skeleton h-12 w-1/2" /><div className="skeleton h-52" /><div className="skeleton h-28" /></div>; }
