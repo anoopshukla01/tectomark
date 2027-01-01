@@ -1,0 +1,28 @@
+# Render Blueprint for the client portal only. The main website has its own file in the repository root.
+# In Render: New > Blueprint > this repository, then set Blueprint Path to portal/render.yaml
+services:
+  - type: web
+    name: tectomark-portal
+    runtime: node
+    plan: free
+    region: singapore
+    branch: claude/client-portal
+    rootDir: portal
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        value: https://oipqbjnozbiekruxbueu.supabase.co
+      # Safe to publish: the database rules decide what it can reach.
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        value: sb_publishable_Lprp9UWTlA4EPRFmcs-fuw_D7duD9P1
+      # Render asks for this once. Supabase > Project Settings > API Keys > secret key.
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: CRON_SECRET
+        generateValue: true
+      - key: EMAIL_FROM
+        value: "Tecto Mark <tectomarksupport@gmail.com>"

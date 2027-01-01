@@ -22,9 +22,9 @@ Emails are caught at http://127.0.0.1:54324 and never reach real inboxes.
 
 1. **Supabase**: create a project (Mumbai is closest), then `npx supabase link` and `npx supabase db push`.
 2. In Supabase, **Authentication > Sign In / Providers**: turn off "Allow new users to sign up". Under Email, set the link expiry to 86400 seconds (24 hours), because invitations say so.
-3. **Hosting**: a Node web service with root directory `portal`, build command `npm ci --include=dev && npm run build`, start command `npm start`. Add the variables from `.env.example`.
+3. **Render**: New > Blueprint, pick this repository and branch, and set **Blueprint Path** to `portal/render.yaml`. It asks for the Supabase secret key. On any other host: a Node web service with root directory `portal`, build command `npm ci --include=dev && npm run build`, start command `npm start`. Add the variables from `.env.example`.
    Render's **free** plan blocks the ports Gmail sending needs (465 and 587). Use a paid instance, another host, or `RESEND_API_KEY`.
-4. Point `portal.tectomark.online` at it and set `SITE_URL` to match.
+4. Point `portal.tectomark.online` at it and set `SITE_URL` to match. On Render, links use the `onrender.com` address until you do.
 5. **First login**: with the live values in `.env.local`, run `npm run create-admin -- you@example.com "Your Name"`. It prints a password once.
 
 Do not run `npm run seed` on the live project. It refuses unless forced.

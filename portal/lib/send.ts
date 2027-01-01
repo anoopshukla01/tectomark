@@ -5,7 +5,7 @@ import { messageText } from './text';
 import type { Outbound, Settings } from './types';
 
 const E = process.env;
-export const SITE = (E.SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
+export const SITE = (E.SITE_URL || E.RENDER_EXTERNAL_URL || 'http://localhost:3000').replace(/\/$/, '');
 export const emailReady = () => !!(E.RESEND_API_KEY || E.SMTP_PASS || (E.SMTP_HOST && E.SMTP_HOST !== 'smtp.gmail.com'));
 export const whatsappReady = () => !!(E.WHATSAPP_TOKEN && E.WHATSAPP_PHONE_NUMBER_ID && E.WHATSAPP_TEMPLATE_PUBLISHED && E.WHATSAPP_TEMPLATE_SEEN);
 
